@@ -99,12 +99,66 @@
     map.fitBounds(bounds);
 
     // Example location marker
-    const capitalIcon = L.divIcon({
-      className: "",
-      html: '<div class="custom-marker">🏰</div>',
-      iconSize: [35, 35],
-      iconAnchor: [17, 17]
-    });
+    
+// Define your location categories and icons
+const markerIcons = {
+  city: "🏰",
+  village: "🏡",
+  dungeon: "⛰️",
+  landmark: "🗼"
+};
+
+// Your map locations
+const locations = [
+  {
+    name: "The Capital",
+    x: 1500,
+    y: 1000,
+    category: "city",
+    description: "The political heart of the kingdom."
+  },
+  {
+    name: "Darkwood Village",
+    x: 900,
+    y: 700,
+    category: "village",
+    description: "A small settlement surrounded by forest."
+  },
+  {
+    name: "Forgotten Dungeon",
+    x: 2100,
+    y: 1200,
+    category: "dungeon",
+    description: "An ancient underground complex."
+  }
+];
+
+// Automatically add all locations to the map
+locations.forEach(location => {
+
+  const icon = L.divIcon({
+    className: "",
+    html: `
+      <div class="custom-marker">
+        ${markerIcons[location.category]}
+      </div>
+    `,
+    iconSize: [35, 35],
+    iconAnchor: [17, 17]
+  });
+
+  L.marker([location.y, location.x], {
+    icon: icon
+  })
+  .addTo(map)
+  .bindPopup(`
+    <h3>${location.name}</h3>
+    <p>${location.description}</p>
+    <small>${location.category}</small>
+  `);
+
+});
+
 
     // Add a marker to the map
     L.marker([1000, 1500], {
