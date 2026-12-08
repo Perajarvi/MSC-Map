@@ -4,25 +4,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Game World</title>
+
+  <title>My World Map</title>
+
+  <!-- Leaflet styles -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      background: #222;
+      background: #202020;
       color: white;
       font-family: Arial, sans-serif;
     }
 
     header {
-      padding: 20px;
-      text-align: center;
+      height: 65px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      background: #292929;
+      border-bottom: 1px solid #444;
+    }
+
+    header h1 {
+      font-size: 20px;
     }
 
     #map {
-      width: 90%;
-      margin: 20px auto;
-      display: block;
+      width: 100%;
+      height: calc(100vh - 65px);
+      background: #333;
+    }
+
+    .custom-marker {
+      font-size: 28px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .leaflet-popup-content-wrapper {
+      background: #292929;
+      color: white;
+      border-radius: 8px;
+    }
+
+    .leaflet-popup-tip {
+      background: #292929;
     }
   </style>
 </head>
@@ -30,15 +65,58 @@
 <body>
 
   <header>
-    <h1>My Game World</h1>
-    <p>Explore the world</p>
+    <h1>My World Map</h1>
   </header>
 
-  <main>
-    <div id="map">
-      Your map will go here!
-    </div>
-  </main>
+  <div id="map"></div>
+
+  <!-- Leaflet library -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Temporary map dimensions.
+    // We'll replace these with your SVG's actual dimensions.
+    const MAP_WIDTH = 3000;
+    const MAP_HEIGHT = 2000;
+
+    // Create the map
+    const map = L.map("map", {
+      crs: L.CRS.Simple,
+      minZoom: -2,
+      maxZoom: 3
+    });
+
+    // Set the map boundaries
+    const bounds = [
+      [0, 0],
+      [MAP_HEIGHT, MAP_WIDTH]
+    ];
+
+    // Add your SVG artwork
+    L.imageOverlay("images/world-map.svg", bounds).addTo(map);
+
+    // Display the whole map
+    map.fitBounds(bounds);
+
+    // Example location marker
+    const capitalIcon = L.divIcon({
+      className: "",
+      html: '<div class="custom-marker">🏰</div>',
+      iconSize: [35, 35],
+      iconAnchor: [17, 17]
+    });
+
+    // Add a marker to the map
+    L.marker([1000, 1500], {
+      icon: capitalIcon
+    })
+    .addTo(map)
+    .bindPopup(`
+      <h3>The Capital</h3>
+      <p>The heart of the kingdom.</p>
+    `);
+
+  </script>
 
 </body>
 </html>
